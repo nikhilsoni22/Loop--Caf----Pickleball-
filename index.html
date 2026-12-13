@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loop — Café &amp; Pickleball</title>
+  <meta name="description" content="Loop is a café with a pickleball court. Specialty coffee, cold brews, all-day breakfast, pizza, pasta and big plates. Dine-in, takeaway and delivery." />
+  <meta name="theme-color" content="#94473a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ============ Icon sprite ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 2.8c-1 1 1 2 0 3.2M12 2.8c-1 1 1 2 0 3.2"/><path d="M3 22h15"/></symbol>
+      <symbol id="i-iced" viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M6.2 7l1.4 13.2a1 1 0 0 0 1 .8h6.8a1 1 0 0 0 1-.8L17.8 7"/><path d="M12.5 7l2-5h3"/><path d="M8.5 12h7"/></symbol>
+      <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 21L3.2 5.8C8.8 2.7 15.2 2.7 20.8 5.8z"/><path d="M5 9c4.5-2 9.5-2 14 0"/><circle cx="10" cy="11.5" r="1.2"/><circle cx="14" cy="13.5" r="1.2"/><circle cx="12" cy="17" r="1"/></symbol>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7.5c0-1.2 1.2-1.2 1.2-2.5M12 7.5c0-1.2 1.2-1.2 1.2-2.5M16 7.5c0-1.2 1.2-1.2 1.2-2.5"/></symbol>
+      <symbol id="i-toast" viewBox="0 0 24 24"><path d="M5.5 20V11.4A3.6 3.6 0 0 1 7 4.5h10a3.6 3.6 0 0 1 1.5 6.9V20z"/><rect x="9.5" y="11" width="5" height="4.5" rx="1"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4.5 20 4.5 20 13.5 14.5 19.5 5.5 19.5"/><path d="M4 20.5l9-9"/></symbol>
+      <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c-3.8 0-7 6-7 10.2a7 7 0 0 0 14 0C19 9 15.8 3 12 3z"/><circle cx="12" cy="13.5" r="2.8"/></symbol>
+      <symbol id="i-paddle" viewBox="0 0 24 24"><rect x="8.3" y="1.5" width="11" height="13" rx="5.5" transform="rotate(45 13.8 8)"/><path d="M8.2 13.6L3 18.8"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5.2 12.3a10 10 0 0 1 13.6 0M8.6 15.8a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.3" r="0.9"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+      <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17l3.5-7h5l4.5 7"/><path d="M8 7h3M14 10l-1.5-4H15"/></symbol>
+      <symbol id="i-dine" viewBox="0 0 24 24"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M17 21V3c-2.5 1.5-3.5 4.5-3.5 8.5H17"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 11V8M10 8h4"/></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3.5 21h17"/><circle cx="14.5" cy="12" r="0.9"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+      <symbol id="i-brunch" viewBox="0 0 24 24"><path d="M3 15h18"/><path d="M5 15a7 7 0 0 1 14 0"/><path d="M12 4.5v2M5.5 7.5l1.4 1.4M18.5 7.5l-1.4 1.4"/><path d="M6 19h12"/></symbol>
+      <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.5a7 7 0 0 1 14 0c0 5.4-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H12L11 21.5l8.5-11H12z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ Header ============ -->
+  <header class="header" id="header">
+    <nav class="wrap nav" aria-label="Main">
+      <a href="#top" class="logo" aria-label="Loop Café & Pickleball — home">
+        <span class="logo-mark">loop</span>
+        <span class="logo-text"><strong>Loop</strong><span>café &amp; pickleball</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#favourites">Favourites</a>
+        <a href="#menu">Menu</a>
+        <a href="#court">Pickleball</a>
+        <a href="#visit">Visit</a>
+        <a href="#menu" class="btn btn-primary">View menu</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <span class="hero-tag"><span class="dot"><svg class="icon"><use href="#i-paddle"/></svg></span> Café &amp; pickleball, all in one place</span>
+          <h1>Good coffee.<br/>Great <em>rallies.</em><br/>One <span class="squiggle">loop.<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 12c20-9 40-9 60 0s40 9 60 0 40-9 74 0"/></svg></span></h1>
+          <p class="lead">Handcrafted coffee, cold brews and an all-day kitchen, right next to the court. Come for a game, stay for the latte. Or the other way round.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Explore the menu <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="#court" class="btn btn-ghost">The court</a>
+          </div>
+          <ul class="hero-services">
+            <li><svg class="icon"><use href="#i-dine"/></svg> Dine-in</li>
+            <li><svg class="icon"><use href="#i-bag"/></svg> Takeaway</li>
+            <li><svg class="icon"><use href="#i-bike"/></svg> Delivery</li>
+            <li><svg class="icon"><use href="#i-wifi"/></svg> Free Wi-Fi</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-photo">
+            <img src="assets/loop-court.png" alt="An iced Loop coffee held up over the pickleball court" />
+          </div>
+          <div class="hero-sticker">
+            <span class="s-ico"><svg class="icon"><use href="#i-iced"/></svg></span>
+            <div><small>Loop favourite</small><strong>Loop Latte · ₹220</strong></div>
+          </div>
+          <div class="hero-badge" aria-hidden="true">
+            <svg class="ring" viewBox="0 0 132 132">
+              <defs><path id="ringPath" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
+              <text><textPath href="#ringPath">COFFEE • COURTS • COMMUNITY •</textPath></text>
+            </svg>
+            <svg class="icon"><use href="#i-cup"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Marquee ============ -->
+    <div class="marquee-wrap"><div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Cold brews</span><span>Pickleball</span><span>All day breakfast</span><span>Hot &amp; iced coffee</span><span>Free Wi-Fi</span><span>Pizza &amp; pasta</span><span>Smoothies</span>
+        <span>Cold brews</span><span>Pickleball</span><span>All day breakfast</span><span>Hot &amp; iced coffee</span><span>Free Wi-Fi</span><span>Pizza &amp; pasta</span><span>Smoothies</span>
+      </div>
+    </div></div>
+
+    <!-- ============ About ============ -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow">Our story</span>
+          <h2 class="title">A café that comes <em>with a court.</em></h2>
+          <p class="lead">Loop is where your morning espresso, your weekend game and your late lunch all happen in one place. Watch a rally from your table, or jump in for one yourself.</p>
+          <p class="lead">From breakfast to dinner, we keep the coffee strong, the plates generous and the vibe easy.</p>
+          <div class="about-stats">
+            <div><strong>60+</strong><span>items on the menu</span></div>
+            <div><strong>4</strong><span>meals, one spot</span></div>
+            <div><strong>3</strong><span>ways to order</span></div>
+          </div>
+        </div>
+
+        <div class="features">
+          <article class="feature reveal">
+            <div class="f-ico"><svg class="icon"><use href="#i-cup"/></svg></div>
+            <h3>The coffee bar</h3>
+            <p>Espresso, French press, Aeropress and signature iced brews, all made to order.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="f-ico"><svg class="icon"><use href="#i-paddle"/></svg></div>
+            <h3>The court</h3>
+            <p>Grab a paddle and your crew. Play hard, then cool down at the café.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="f-ico"><svg class="icon"><use href="#i-egg"/></svg></div>
+            <h3>All-day kitchen</h3>
+            <p>Breakfast, brunch, lunch and dinner: Parsi akuri to pizza, pasta and big plates.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="f-ico"><svg class="icon"><use href="#i-wifi"/></svg></div>
+            <h3>Stay a while</h3>
+            <p>Free Wi-Fi and table service, so your laptop day can be easy too.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Favourites ============ -->
+    <section class="section favs" id="favourites">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Loop favourites</span>
+          <h2 class="title">Bet you'll come <em>back for these.</em></h2>
+          <p class="lead">The starred ones on our menu. Ask anyone who's been here twice.</p>
+        </div>
+
+        <div class="fav-grid">
+          <article class="fav-card reveal">
+            <div class="fav-top t-rust"><span class="tag">Coffee</span><svg class="star"><use href="#i-star"/></svg><svg class="icon"><use href="#i-cup"/></svg></div>
+            <div class="fav-body"><h3>Loop Latte</h3><p>Espresso and milk, creamy and mellow. Hot or iced.</p><div class="price">₹220 <small>hot / iced</small></div></div>
+          </article>
+          <article class="fav-card reveal">
+            <div class="fav-top t-peach"><span class="tag">Iced</span><svg class="star"><use href="#i-star"/></svg><svg class="icon"><use href="#i-iced"/></svg></div>
+            <div class="fav-body"><h3>Coconut Cloud</h3><p>Espresso meets coconut water. Surprisingly refreshing.</p><div class="price">₹240 <small>signature</small></div></div>
+          </article>
+          <article class="fav-card reveal">
+            <div class="fav-top t-sage"><span class="tag">Iced</span><svg class="star"><use href="#i-star"/></svg><svg class="icon"><use href="#i-iced"/></svg></div>
+            <div class="fav-body"><h3>Classic Cold Frappe</h3><p>Chilled coffee, blended creamy and frothy.</p><div class="price">₹240 <small>signature</small></div></div>
+          </article>
+          <article class="fav-card reveal">
+            <div class="fav-top t-dark"><span class="tag">Breakfast</span><svg class="star"><use href="#i-star"/></svg><svg class="icon"><use href="#i-egg"/></svg></div>
+            <div class="fav-body"><h3>The Loop Breakfast</h3><p>Three eggs your way with sautéed vegetables &amp; mashed potato.</p><div class="price">₹375 <small>all day</small></div></div>
+          </article>
+          <article class="fav-card reveal">
+            <div class="fav-top t-peach"><span class="tag">Toasties</span><svg class="star"><use href="#i-star"/></svg><svg class="icon"><use href="#i-toast"/></svg></div>
+            <div class="fav-body"><h3>Avocado Sourdough</h3><p>Creamy avocado on toasted sourdough.</p><div class="price">₹410 <small>crostini</small></div></div>
+          </article>
+          <article class="fav-card reveal">
+            <div class="fav-top t-sage"><span class="tag">Salad</span><svg class="star"><use href="#i-star"/></svg><svg class="icon"><use href="#i-leaf"/></svg></div>
+            <div class="fav-body"><h3>Greek Salad</h3><p>Greens, tomatoes, cucumber, olives, feta cheese &amp; dressing.</p><div class="price">₹395 <small>fresh</small></div></div>
+          </article>
+          <article class="fav-card reveal">
+            <div class="fav-top t-dark"><span class="tag">Pizza</span><svg class="star"><use href="#i-star"/></svg><svg class="icon"><use href="#i-pizza"/></svg></div>
+            <div class="fav-body"><h3>Exotic Veg Pizza</h3><p>Broccoli, peppers, asparagus, tomato &amp; mozzarella.</p><div class="price">₹425 <small>pizza</small></div></div>
+          </article>
+          <article class="fav-card reveal">
+            <div class="fav-top t-rust"><span class="tag">Pasta</span><svg class="star"><use href="#i-star"/></svg><svg class="icon"><use href="#i-bowl"/></svg></div>
+            <div class="fav-body"><h3>Spinach &amp; Mushroom Penne</h3><p>Whole-wheat penne, spinach, mushrooms &amp; garlic.</p><div class="price">₹450 <small>whole-wheat</small></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Menu ============ -->
+    <section class="section" id="menu">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">The menu</span>
+          <h2 class="title">Something for <em>every set.</em></h2>
+          <p class="lead">From your first espresso to your post-game plate. Pick a section below.</p>
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="Menu sections">
+          <button class="menu-tab" role="tab" aria-selected="true" data-tab="coffee">Coffee</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="iced">Iced &amp; Signature</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="coolers">Coolers &amp; Teas</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="breakfast">All Day Breakfast</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="toasties">Toasties</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="salads">Salads &amp; Soups</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="plates">Small &amp; Big Plates</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="pizza">Pizza &amp; Pasta</button>
+        </div>
+
+        <div class="menu-board reveal">
+
+          <!-- Coffee -->
+          <div class="menu-panel active" id="coffee" role="tabpanel">
+            <div class="menu-cols">
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-cup"/></svg> Coffee</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Espresso</h4><span class="fill"></span><span class="price">₹150</span></div><p>Bold, concentrated, aromatic with a clean finish.</p></li>
+                  <li class="item"><div class="item-head"><h4>Americano · Hot / Iced</h4><span class="fill"></span><span class="price">₹190</span></div><p>Smooth espresso, lengthened and perfectly balanced.</p></li>
+                  <li class="item"><div class="item-head"><h4>French Press</h4><span class="fill"></span><span class="price">₹220</span></div><p>Full-bodied coffee with deep, rounded flavour.</p></li>
+                  <li class="item"><div class="item-head"><h4>Aeropress</h4><span class="fill"></span><span class="price">₹220</span></div><p>Smooth handcrafted coffee with a clean finish.</p></li>
+                  <li class="item"><div class="item-head"><h4>Café Mocha</h4><span class="fill"></span><span class="price">₹230</span></div><p>Smooth handcrafted coffee with a chocolatey finish.</p></li>
+                </ul>
+              </div>
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-cup"/></svg> Milk &amp; espresso</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Café Spanish</h4><span class="fill"></span><span class="price">₹230</span></div><p>Smooth handcrafted coffee, sweet and silky.</p></li>
+                  <li class="item"><div class="item-head"><h4>Loop Latte · Hot / Iced <span class="fav-star" title="Loop favourite">★</span></h4><span class="fill"></span><span class="price">₹220</span></div><p>Espresso and milk, creamy and mellow.</p></li>
+                  <li class="item"><div class="item-head"><h4>Cappuccino</h4><span class="fill"></span><span class="price">₹220</span></div><p>Classic espresso, steamed milk and generous foam.</p></li>
+                  <li class="item"><div class="item-head"><h4>Flat White</h4><span class="fill"></span><span class="price">₹220</span></div><p>Espresso with silky, velvety microfoam.</p></li>
+                </ul>
+                <div class="addons"><span>Add Almond Milk +₹60</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Iced -->
+          <div class="menu-panel" id="iced" role="tabpanel">
+            <div class="menu-cols">
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-iced"/></svg> Iced &amp; signature</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Classic Cold Frappe <span class="fav-star" title="Loop favourite">★</span></h4><span class="fill"></span><span class="price">₹240</span></div><p>Chilled coffee, blended creamy and frothy.</p></li>
+                  <li class="item"><div class="item-head"><h4>Coconut Cloud <span class="fav-star" title="Loop favourite">★</span></h4><span class="fill"></span><span class="price">₹240</span></div><p>Espresso meets coconut water. Surprisingly refreshing.</p></li>
+                  <li class="item"><div class="item-head"><h4>Orange Sunrise Espresso</h4><span class="fill"></span><span class="price">₹250</span></div><p>Fresh orange layered with bold espresso.</p></li>
+                </ul>
+              </div>
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-iced"/></svg> Cold brews</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Vietnamese Iced Coffee</h4><span class="fill"></span><span class="price">₹240</span></div><p>Bold coffee, condensed milk, rich and creamy.</p></li>
+                  <li class="item"><div class="item-head"><h4>Coconut Cold Brew</h4><span class="fill"></span><span class="price">₹240</span></div><p>Smooth cold brew with a refreshing coconut twist.</p></li>
+                  <li class="item"><div class="item-head"><h4>Orange Cold Brew</h4><span class="fill"></span><span class="price">₹240</span></div><p>Refreshing cold brew with a zesty orange twist.</p></li>
+                </ul>
+                <div class="addons"><span>Add Almond Milk +₹60</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coolers & teas -->
+          <div class="menu-panel" id="coolers" role="tabpanel">
+            <div class="menu-cols">
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-drop"/></svg> No caffeine</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Fresh Coconut Water</h4><span class="fill"></span><span class="price">₹220</span></div><p>Naturally refreshing, hydrating and always chilled.</p></li>
+                  <li class="item"><div class="item-head"><h4>Lemon &amp; Peach Iced Tea</h4><span class="fill"></span><span class="price">₹180</span></div><p>Light, citrusy and refreshingly chilled.</p></li>
+                  <li class="item"><div class="item-head"><h4>Hot Chocolate</h4><span class="fill"></span><span class="price">₹200</span></div><p>Rich chocolate and warm, comforting milk.</p></li>
+                  <li class="item"><div class="item-head"><h4>Fresh Lemonade</h4><span class="fill"></span><span class="price">₹200</span></div><p>Fresh lemon, chilled water, touch of sweetness.</p></li>
+                  <li class="item"><div class="item-head"><h4>Fresh Watermelon / Orange</h4><span class="fill"></span><span class="price">₹220</span></div><p>Fresh watermelon or orange, with a touch of sweetness.</p></li>
+                </ul>
+              </div>
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-iced"/></svg> Smoothies</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Avocado Smoothie</h4><span class="fill"></span><span class="price">₹350</span></div><p>Avocado and yoghurt.</p></li>
+                  <li class="item"><div class="item-head"><h4>Berry &amp; Yoghurt</h4><span class="fill"></span><span class="price">₹350</span></div><p>Blueberries &amp; yoghurt.</p></li>
+                  <li class="item"><div class="item-head"><h4>Protein Smoothie · Chocolate / Vanilla</h4><span class="fill"></span><span class="price">₹350</span></div><p>Creamy protein, blended chocolate or vanilla.</p></li>
+                </ul>
+                <h3 style="margin-top:34px"><svg class="icon"><use href="#i-leaf"/></svg> Herbal infusions</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Green Tea</h4><span class="fill"></span><span class="price">₹150</span></div><p>Light, clean and delicately refreshing.</p></li>
+                  <li class="item"><div class="item-head"><h4>Chamomile Tea</h4><span class="fill"></span><span class="price">₹150</span></div><p>Soft floral notes, gentle and calming.</p></li>
+                  <li class="item"><div class="item-head"><h4>Hibiscus Tea</h4><span class="fill"></span><span class="price">₹150</span></div><p>Bright, tart, fruity and ruby-red.</p></li>
+                  <li class="item"><div class="item-head"><h4>Mineral Water</h4><span class="fill"></span><span class="price">₹80</span></div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Breakfast -->
+          <div class="menu-panel" id="breakfast" role="tabpanel">
+            <div class="menu-cols">
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-egg"/></svg> All day breakfast</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>The Loop Breakfast <span class="fav-star" title="Loop favourite">★</span></h4><span class="fill"></span><span class="price">₹375</span></div><p>Three eggs of your choice (fried, scrambled or omelette) with sautéed vegetables &amp; mashed potato.</p>
+                    <div class="addons"><span>Add Chicken Sausage +₹80</span><span>Add Egg +₹50</span></div></li>
+                  <li class="item"><div class="item-head"><h4>Parsi Akuri</h4><span class="fill"></span><span class="price">₹375</span></div><p>Soft scrambled eggs with warming Parsi spices.</p></li>
+                </ul>
+              </div>
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-sun"/></svg> Morning plates</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>The Loop Paratha</h4><span class="fill"></span><span class="price">₹275</span></div><p>Flaky stuffed paratha, yoghurt &amp; house pickle.</p></li>
+                  <li class="item"><div class="item-head"><h4>Fresh Fruit Bowl</h4><span class="fill"></span><span class="price">₹275</span></div><p>Seasonal fruits, freshly cut &amp; naturally refreshing.</p></li>
+                  <li class="item"><div class="item-head"><h4>Masala Tofu Bhurji</h4><span class="fill"></span><span class="price">₹390</span></div><p>Crumbled tofu tossed with punchy Indian spices.</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toasties -->
+          <div class="menu-panel" id="toasties" role="tabpanel">
+            <div class="menu-cols">
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-toast"/></svg> Crostini &amp; toasties</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Garlic Melt Toast with Cheese</h4><span class="fill"></span><span class="price">₹325</span></div><p>Crispy toasted bread infused with garlic butter and herbs.</p></li>
+                  <li class="item"><div class="item-head"><h4>Avocado Sourdough <span class="fav-star" title="Loop favourite">★</span></h4><span class="fill"></span><span class="price">₹410</span></div><p>Creamy avocado, toasted sourdough.</p></li>
+                </ul>
+              </div>
+              <div class="menu-group">
+                <h3 aria-hidden="true" style="visibility:hidden"><svg class="icon"><use href="#i-toast"/></svg> &nbsp;</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Tomato Basil Bruschetta</h4><span class="fill"></span><span class="price">₹375</span></div><p>Crispy bread, juicy tomatoes &amp; fresh basil.</p></li>
+                  <li class="item"><div class="item-head"><h4>Cheesy Scrambled Egg Crostini</h4><span class="fill"></span><span class="price">₹375</span></div><p>Crunchy crostini, soft eggs &amp; melted cheese.</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Salads & soups -->
+          <div class="menu-panel" id="salads" role="tabpanel">
+            <div class="menu-cols">
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-leaf"/></svg> Salads</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Greek Salad <span class="fav-star" title="Loop favourite">★</span></h4><span class="fill"></span><span class="price">₹395</span></div><p>Greens, tomatoes, cucumber, olives, feta cheese &amp; dressing.</p></li>
+                  <li class="item"><div class="item-head"><h4>Classic Caesar</h4><span class="fill"></span><span class="price">₹395</span></div><p>Crisp lettuce, parmesan, croutons &amp; creamy dressing.</p></li>
+                  <li class="item"><div class="item-head"><h4>Roasted Pepper &amp; Feta Greens</h4><span class="fill"></span><span class="price">₹395</span></div><p>Fresh leaves, roasted peppers, feta cheese &amp; balsamic dressing.</p></li>
+                  <li class="item"><div class="item-head"><h4>Mediterranean Quinoa</h4><span class="fill"></span><span class="price">₹395</span></div><p>Quinoa, chickpeas, crunchy vegetables &amp; lemon-garlic dressing.</p></li>
+                </ul>
+                <div class="addons"><span>Add Chicken +₹100</span><span>Add Egg +₹80</span></div>
+              </div>
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-bowl"/></svg> Soups</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Clear Soup · Vegetable / Chicken</h4><span class="fill"></span><span class="price">₹225 / 275</span></div><p>Light, comforting broth with vegetables or chicken.</p></li>
+                  <li class="item"><div class="item-head"><h4>Lemon Coriander</h4><span class="fill"></span><span class="price">₹225</span></div><p>Fragrant broth, coriander, citrus &amp; cracked pepper.</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plates -->
+          <div class="menu-panel" id="plates" role="tabpanel">
+            <div class="menu-cols">
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-plate"/></svg> Small plates</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Loaded Nachos</h4><span class="fill"></span><span class="price">₹325</span></div><p>Nachos, cheese sauce, salsa, jalapeños.</p></li>
+                  <li class="item"><div class="item-head"><h4>Classic Fries</h4><span class="fill"></span><span class="price">₹240</span></div><p>Potato fries, salt.</p></li>
+                  <li class="item"><div class="item-head"><h4>Peri Peri Fries</h4><span class="fill"></span><span class="price">₹260</span></div><p>Potato fries, peri peri seasoning.</p></li>
+                  <li class="item"><div class="item-head"><h4>Wok Tossed Chilli Paneer</h4><span class="fill"></span><span class="price">₹350</span></div><p>Paneer tossed in spicy chilli sauce with peppers and onions.</p></li>
+                  <li class="item"><div class="item-head"><h4>Asian Chilli Chicken</h4><span class="fill"></span><span class="price">₹375</span></div><p>Chicken tossed in spicy chilli sauce with peppers and onions.</p></li>
+                </ul>
+              </div>
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-dine"/></svg> Big plates</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Grilled Paneer Steak</h4><span class="fill"></span><span class="price">₹520</span></div><p>Grilled paneer with creamy mash, sautéed veggies &amp; pepper sauce.</p></li>
+                  <li class="item"><div class="item-head"><h4>Loop Signature Noodles</h4><span class="fill"></span><span class="price">₹325</span></div><p>Stir-fried hakka noodles with fresh vegetables &amp; Asian sauces.</p>
+                    <div class="addons"><span>Add Chicken Sausage +₹80</span><span>Add Egg +₹50</span></div></li>
+                  <li class="item"><div class="item-head"><h4>Grilled Chicken · Mushroom / BBQ Sauce</h4><span class="fill"></span><span class="price">₹525</span></div><p>Juicy grilled chicken finished with mushroom or barbeque sauce.</p></li>
+                  <li class="item"><div class="item-head"><h4>Lemon Herb Fish</h4><span class="fill"></span><span class="price">₹575</span></div><p>Tender grilled fish with lemon-herb vegetables.</p></li>
+                  <li class="item"><div class="item-head"><h4>Sautéed Vegetables</h4><span class="fill"></span><span class="price">₹450</span></div><p>Sautéed exotic vegetables tempered with garlic.</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pizza & pasta -->
+          <div class="menu-panel" id="pizza" role="tabpanel">
+            <div class="menu-cols">
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-pizza"/></svg> Pizza</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Classic Margherita</h4><span class="fill"></span><span class="price">₹400</span></div><p>Tomato, mozzarella &amp; basil.</p></li>
+                  <li class="item"><div class="item-head"><h4>Exotic Veg <span class="fav-star" title="Loop favourite">★</span></h4><span class="fill"></span><span class="price">₹425</span></div><p>Broccoli, peppers, asparagus, tomato &amp; mozzarella.</p></li>
+                  <li class="item"><div class="item-head"><h4>Grilled Chicken</h4><span class="fill"></span><span class="price">₹450</span></div><p>Grilled chicken, mozzarella, vegetables &amp; fresh herbs.</p></li>
+                </ul>
+              </div>
+              <div class="menu-group">
+                <h3><svg class="icon"><use href="#i-bowl"/></svg> Pasta</h3>
+                <ul>
+                  <li class="item"><div class="item-head"><h4>Spinach &amp; Mushroom Whole-wheat Penne <span class="fav-star" title="Loop favourite">★</span></h4><span class="fill"></span><span class="price">₹450</span></div><p>Whole-wheat penne, spinach, mushrooms &amp; garlic.</p></li>
+                  <li class="item"><div class="item-head"><h4>Penne Arrabbiata</h4><span class="fill"></span><span class="price">₹375</span></div><p>Bold tomato, garlic, chilli &amp; olive oil.</p></li>
+                  <li class="item"><div class="item-head"><h4>Spaghetti Aglio e Olio</h4><span class="fill"></span><span class="price">₹390</span></div><p>Garlic, chilli, parmesan &amp; extra virgin olive oil.</p></li>
+                  <li class="item"><div class="item-head"><h4>Creamy Alfredo Spaghetti</h4><span class="fill"></span><span class="price">₹390</span></div><p>Creamy garlic-parmesan sauce wrapped around spaghetti.</p></li>
+                  <li class="item"><div class="item-head"><h4>Basil Pesto Penne</h4><span class="fill"></span><span class="price">₹390</span></div><p>Fresh basil pesto, garlic, nuts &amp; parmesan.</p></li>
+                  <li class="item"><div class="item-head"><h4>Pink Pasta</h4><span class="fill"></span><span class="price">₹390</span></div><p>Penne pasta in creamy tomato sauce.</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-note">
+            <span><strong>★</strong> Loop favourites. Bet you'll come back for these.</span>
+            <span>Please inform our team of any dietary restrictions or food allergies. 5% extra will be levied as taxes.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Pickleball ============ -->
+    <section class="section court-section" id="court">
+      <div class="wrap court-grid">
+        <div class="reveal">
+          <span class="eyebrow">Pickleball at Loop</span>
+          <h2 class="title">Sip. Rally. <em>Repeat.</em></h2>
+          <p class="lead">Everyone's favourite new sport has a home at Loop. Whether you're a first-timer or chasing the perfect dink, the court is waiting, and so is your cold brew.</p>
+          <ul class="court-points">
+            <li><span class="c-ico"><svg class="icon"><use href="#i-paddle"/></svg></span><div><h4>Court by the café</h4><p>Play your game, and your table is just a few steps away.</p></div></li>
+            <li><span class="c-ico"><svg class="icon"><use href="#i-users"/></svg></span><div><h4>Bring your crew</h4><p>Doubles with friends, a team outing or a family weekend.</p></div></li>
+            <li><span class="c-ico"><svg class="icon"><use href="#i-bolt"/></svg></span><div><h4>Refuel after</h4><p>Coconut water, smoothies, protein shakes and big plates for when you've earned it.</p></div></li>
+          </ul>
+          <a href="#visit" class="btn btn-light">Plan your visit <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="court-art reveal" aria-hidden="true">
+          <svg class="court-svg" viewBox="0 0 340 560">
+            <rect x="2" y="2" width="336" height="556" rx="26" fill="#d9744a" stroke="#2b201c" stroke-width="3"/>
+            <rect x="60" y="38" width="220" height="484" fill="#5f8a62"/>
+            <rect x="60" y="203" width="220" height="154" fill="#4f7a53"/>
+            <g fill="none" stroke="#fbf6f0" stroke-width="4">
+              <rect x="60" y="38" width="220" height="484"/>
+              <path d="M60 203h220M60 357h220M170 38v165M170 357v70M170 490v32"/>
+            </g>
+            <path d="M44 280h252" stroke="#2b201c" stroke-width="7" stroke-linecap="round"/>
+            <path d="M44 280h252" stroke="#fbf6f0" stroke-width="2" stroke-dasharray="4 5"/>
+            <circle cx="44" cy="280" r="7" fill="#2b201c"/><circle cx="296" cy="280" r="7" fill="#2b201c"/>
+            <text x="170" y="470" text-anchor="middle" font-family="Patrick Hand SC, cursive" font-size="38" fill="#fbf6f0" opacity="0.9" letter-spacing="6">LOOP</text>
+            <text x="170" y="250" text-anchor="middle" font-family="Patrick Hand SC, cursive" font-size="16" fill="#fbf6f0" opacity="0.65" letter-spacing="4">THE KITCHEN</text>
+          </svg>
+          <svg class="ball" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="18" fill="#e6ef5a" stroke="#2b201c" stroke-width="2.5"/>
+            <g fill="#2b201c" opacity="0.75"><circle cx="14" cy="13" r="2.4"/><circle cx="25" cy="12" r="2.4"/><circle cx="20" cy="21" r="2.4"/><circle cx="12" cy="25" r="2.4"/><circle cx="28" cy="25" r="2.4"/><circle cx="20" cy="31" r="2.4"/></g>
+          </svg>
+          <span class="court-label">Game on!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Quote ============ -->
+    <section class="section" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="moment reveal">
+          <div class="moment-copy">
+            <blockquote>“Your morning coffee, your weekend game, your favourite table. <span>All in one loop.</span>”</blockquote>
+            <p>Breakfast · Brunch · Lunch · Dinner</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Visit ============ -->
+    <section class="section" id="visit">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Visit us</span>
+          <h2 class="title">Drop in, <em>any time of day.</em></h2>
+          <p class="lead">Sit down, grab it to go, or have it delivered. However you like your Loop.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div class="info-card reveal">
+            <h3>Service options</h3>
+            <ul>
+              <li><svg class="icon"><use href="#i-dine"/></svg> Dine-in <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-bag"/></svg> Takeaway <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-bike"/></svg> Delivery <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-bell"/></svg> Table service <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+            </ul>
+          </div>
+          <div class="info-card reveal">
+            <h3>Dining options</h3>
+            <ul>
+              <li><svg class="icon"><use href="#i-sun"/></svg> Breakfast <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-brunch"/></svg> Brunch <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-plate"/></svg> Lunch <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-moon"/></svg> Dinner <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+            </ul>
+          </div>
+          <div class="info-card reveal">
+            <h3>Amenities</h3>
+            <ul>
+              <li><svg class="icon"><use href="#i-wifi"/></svg> Free Wi-Fi <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-door"/></svg> Restroom <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-cup"/></svg> Specialty coffee <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><svg class="icon"><use href="#i-paddle"/></svg> Pickleball court <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visit-cta reveal">
+          <div>
+            <h3>Come find your Loop.</h3>
+            <p>Get directions, see photos and read reviews on Google Maps.</p>
+          </div>
+          <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=Loop+Cafe+%26+Pickleball" target="_blank" rel="noopener">
+            <svg class="icon"><use href="#i-pin"/></svg> Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="logo">
+            <span class="logo-mark">loop</span>
+            <span class="logo-text"><strong>Loop</strong><span>café &amp; pickleball</span></span>
+          </a>
+          <p class="about">Specialty coffee, an all-day kitchen and a pickleball court, all in one easy-going spot.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#favourites">Loop favourites</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#court">Pickleball</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li>Dine-in · Takeaway · Delivery</li>
+            <li>Breakfast to dinner</li>
+            <li>Free Wi-Fi</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Loop+Cafe+%26+Pickleball" target="_blank" rel="noopener">Get directions →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Loop — Café &amp; Pickleball</span>
+        <span>Brewed with love, served court-side.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
